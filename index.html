@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GBP Auditor Pro — Comparador Local SEO para Google Maps</title>
+  <style>
+    :root {
+      --primary: #06402b;
+      --primary-hover: #09593c;
+      --accent: #008080;
+      --accent-soft: #e6f4f1;
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --text: #1a2421;
+      --text-muted: #5a6b65;
+      --border: #dce5e2;
+      --danger: #c6362c;
+      --danger-bg: #fdf1f0;
+      --warning: #b45309;
+      --warning-bg: #fef7ec;
+      --success: #0f766e;
+      --success-bg: #ecfdf5;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(6, 64, 43, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      font-size: 0.82rem;
+      color: #b7d7cc;
+      display: block;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #006666; }
+
+    .btn-outline-light {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border-color: rgba(255,255,255,0.25);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.2); }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+    .btn-cta {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      font-size: 0.95rem;
+    }
+    .btn-cta:hover { background: var(--primary-hover); }
+
+    .container {
+      max-width: 1320px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .instructions-banner {
+      background: var(--card);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .instructions-banner strong { color: var(--text); }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-btn.main-profile {
+      border-left: 4px solid var(--accent);
+    }
+
+    .tab-badge {
+      background: rgba(0,0,0,0.12);
+      padding: 2px 7px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+    }
+    .tab-btn.active .tab-badge { background: rgba(255,255,255,0.22); }
+
+    /* Editor Card */
+    .editor-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .editor-header h2 {
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .paste-box {
+      background: var(--accent-soft);
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .paste-box label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .paste-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .paste-controls textarea {
+      flex: 1;
+      min-width: 260px;
+      height: 68px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.83rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-group small {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="url"],
+    select,
+    textarea.field-area {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.12);
+    }
+
+    .checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .checkbox-item input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+    }
+
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Results Section */
+    #results-section {
+      display: none;
+      margin-top: 32px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Scorecards */
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .score-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .score-card.is-mine {
+      border: 2px solid var(--accent);
+      background: linear-gradient(to bottom, #f4fbf9, #ffffff);
+    }
+
+    .score-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .tag-mine { background: var(--primary); color: #fff; }
+    .tag-comp { background: #e2e8f0; color: #334155; }
+
+    .score-card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .score-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .score-value span {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .progress-bar {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+    }
+
+    .mini-stats {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Comparison Table */
+    .table-wrapper {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      margin-bottom: 28px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 780px;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f8faf9;
+      font-weight: 700;
+      color: var(--primary);
+      position: sticky;
+      top: 0;
+    }
+
+    th.mine-col, td.mine-col {
+      background: #f2faf7;
+      border-left: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
+    }
+
+    .metric-label {
+      font-weight: 600;
+      color: var(--text);
+      width: 210px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-win { background: var(--success-bg); color: var(--success); }
+    .badge-lose { background: var(--danger-bg); color: var(--danger); }
+    .badge-warn { background: var(--warning-bg); color: var(--warning); }
+
+    /* Action Plan */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .roadmap-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
+    }
+
+    .roadmap-card.prio-alta { border-top-color: var(--danger); }
+    .roadmap-card.prio-media { border-top-color: var(--warning); }
+    .roadmap-card.prio-baja { border-top-color: var(--success); }
+
+    .prio-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .prio-alta .prio-pill { background: var(--danger-bg); color: var(--danger); }
+    .prio-media .prio-pill { background: var(--warning-bg); color: var(--warning); }
+    .prio-baja .prio-pill { background: var(--success-bg); color: var(--success); }
+
+    .roadmap-card h4 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .roadmap-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .roadmap-target {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--accent-soft);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media print {
+      header, .instructions-banner, .tabs-bar, .editor-card, .no-print { display: none !important; }
+      #results-section { display: block !important; margin-top: 0; }
+      body { background: #fff; }
+      .table-wrapper { overflow: visible; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>📍 GBP Auditor Pro — Comparador Local SEO</h1>
+      <span>Auditoría competitiva de fichas de Google Maps (1 Principal vs. hasta 4 Competidores)</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn-outline-light" onclick="loadDemoData()">Cargar ejemplo demo</button>
+      <button class="btn-outline-light" onclick="exportJSON()">Exportar JSON</button>
+      <button class="btn-outline-light" onclick="document.getElementById('importFile').click()">Importar JSON</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+      <button class="btn-outline-light" onclick="resetAll()">Limpiar todo</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="instructions-banner">
+    <div>
+      <strong>Flujo rápido:</strong> Abre cada ficha en Google Maps, selecciona el texto del panel lateral (<code>Ctrl+A</code> → <code>Ctrl+C</code>), pégalo en el extractor superior de cada pestaña y completa los datos finos (categorías, servicios, fotos, publicaciones).
+    </div>
+    <div>
+      <button class="btn-secondary" onclick="runComparison()">⚡ Destripar y Comparar Ahora</button>
+    </div>
+  </div>
+
+  <!-- Pestañas -->
+  <div class="tabs-bar" id="tabsBar"></div>
+
+  <!-- Formulario de la ficha activa -->
+  <div class="editor-card" id="editorCard">
+    <div class="editor-header">
+      <h2 id="editorTitle">Tu Ficha Principal</h2>
+      <span id="profileScorePreview" class="badge badge-win">Puntuación estimada: 0/100</span>
+    </div>
+
+    <div class="paste-box">
+      <label for="rawPaste">📋 Pegado Inteligente desde Google Maps (Opcional — autodetecta nota, reseñas, web, teléfono y dirección)</label>
+      <div class="paste-controls">
+        <textarea id="rawPaste" placeholder="Pega aquí el texto copiado directamente de la ficha de Google Maps..."></textarea>
+        <button class="btn-primary" type="button" onclick="parseRawMapsText()">Extraer datos del texto</button>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nombre exacto en la ficha *</label>
+        <input type="text" id="f_name" placeholder="Ej. Consultoría SEO Barcelona - Juan Pérez" oninput="syncField('name', this.value)" />
+      </div>
+
+      <div class="form-group">
+        <label>Categoría Principal *</label>
+        <input type="text" id="f_primaryCat" placeholder="Ej. Agencia de marketing / Consultor SEO" oninput="syncField('primaryCat', this.value)" />
+      </div>
+
+      <div class="form-group">
+        <label>Categorías Secundarias (separadas por coma)</label>
+        <input type="text" id="f_secondaryCats" placeholder="Ej. Diseñador de sitios web, Servicio de marketing por Internet" oninput="syncField('secondaryCats', this.value)" />
+        <small>Google permite hasta 9 categorías secundarias.</small>
+      </div>
+
+      <div class="form-group">
+        <label>Keywords objetivo a detectar en Título/Desc.</label>
+        <input type="text" id="f_targetKeywords" placeholder="Ej. seo, barcelona, consultor, posicionamiento" oninput="syncField('targetKeywords', this.value)" />
+        <small>Separadas por coma para medir relevancia semántica.</small>
+      </div>
+
+      <div class="form-group">
+        <label>Nota Media (1.0 - 5.0)</label>
+        <input type="number" step="0.1" min="0" max="5" id="f_rating" placeholder="4.9" oninput="syncField('rating', parseFloat(this.value) || 0)" />
+      </div>
+
+      <div class="form-group">
+        <label>Número Total de Reseñas</label>
+        <input type="number" min="0" id="f_reviews" placeholder="48" oninput="syncField('reviews', parseInt(this.value) || 0)" />
+      </div>
+
+      <div class="form-group">
+        <label>Reseñas en los últimos 3 meses (Velocidad)</label>
+        <input type="number" min="0" id="f_recentReviews" placeholder="6" oninput="syncField('recentReviews', parseInt(this.value) || 0)" />
+      </div>
+
+      <div class="form-group">
+        <label>% de Reseñas Respondidas por el propietario</label>
+        <input type="number" min="0" max="100" id="f_replyRate" placeholder="100" oninput="syncField('replyRate', parseInt(this.value) || 0)" />
+      </div>
+
+      <div class="form-group">
+        <label>Total de Fotos subidas</label>
+        <input type="number" min="0" id="f_photos" placeholder="35" oninput="syncField('photos', parseInt(this.value) || 0)" />
+      </div>
+
+      <div class="form-group">
+        <label>Nº de Servicios listados con descripción</label>
+        <input type="number" min="0" id="f_servicesCount" placeholder="12" oninput="syncField('servicesCount', parseInt(this.value) || 0)" />
+      </div>
+
+      <div class="form-group">
+        <label>Frecuencia de Publicaciones (Google Posts)</label>
+        <select id="f_postFreq" onchange="syncField('postFreq', this.value)">
+          <option value="none">Ninguna / Inactiva (+6 meses)</option>
+          <option value="monthly">Mensual (1-2 al mes)</option>
+          <option value="biweekly">Quincenal (cada 15 días)</option>
+          <option value="weekly">Semanal o superior (muy activa)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Preguntas y Respuestas (Q&A visibles)</label>
+        <input type="number" min="0" id="f_qaCount" placeholder="3" oninput="syncField('qaCount', parseInt(this.value) || 0)" />
+      </div>
+
+      <div class="form-group">
+        <label>URL de Sitio Web vinculada</label>
+        <input type="url" id="f_website" placeholder="https://tudominio.com" oninput="syncField('website', this.value)" />
+      </div>
+
+      <div class="form-group">
+        <label>Ubicación / Tipo de Perfil</label>
+        <select id="f_locationType" onchange="syncField('locationType', this.value)">
+          <option value="physical">Local físico con dirección visible</option>
+          <option value="sab">Área de servicio (SAB - dirección oculta)</option>
+        </select>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Descripción de la empresa ("De la empresa" — máx. 750 caracteres)</label>
+        <textarea class="field-area" rows="3" id="f_description" placeholder="Pega aquí la descripción de la ficha para analizar longitud y densidad de palabras clave..." oninput="syncField('description', this.value)"></textarea>
+        <small id="descCounter">0 / 750 caracteres</small>
+      </div>
+
+      <div class="form-group full-width">
+        <label>Señales adicionales detectadas en la ficha:</label>
+        <div class="checkbox-row">
+          <label class="checkbox-item"><input type="checkbox" id="f_hasProducts" onchange="syncField('hasProducts', this.checked)" /> Tiene sección Productos</label>
+          <label class="checkbox-item"><input type="checkbox" id="f_hasBooking" onchange="syncField('hasBooking', this.checked)" /> Botón Reserva / Cita</label>
+          <label class="checkbox-item"><input type="checkbox" id="f_hasHours" onchange="syncField('hasHours', this.checked)" /> Horarios completos</label>
+          <label class="checkbox-item"><input type="checkbox" id="f_hasSocials" onchange="syncField('hasSocials', this.checked)" /> Redes sociales vinculadas</label>
+          <label class="checkbox-item"><input type="checkbox" id="f_hasAttributes" onchange="syncField('hasAttributes', this.checked)" /> Atributos destacados (idiomas, accesibilidad, etc.)</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <div style="font-size:0.82rem; color:var(--text-muted);">
+        💾 Guardado automático en navegador activo. Añade al menos tu ficha y 1 competidor.
+      </div>
+      <button class="btn-cta" onclick="runComparison()">🚀 Destripar Fichas y Generar Plan de Mejora</button>
+    </div>
+  </div>
+
+  <!-- Resultados de la Comparativa -->
+  <div id="results-section">
+    <div class="section-title">
+      <span>📊 Radiografía Competitiva & Local SEO Score</span>
+      <div class="no-print" style="display:flex; gap:8px;">
+        <button class="btn-secondary" onclick="exportCSV()">📥 Exportar Tabla CSV</button>
+        <button class="btn-secondary" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+      </div>
+    </div>
+
+    <div class="score-grid" id="scoreGrid"></div>
+
+    <div class="section-title">
+      <span>🔍 Comparativa Detallada Factor por Factor</span>
+    </div>
+    <div class="table-wrapper" id="comparisonTableWrapper"></div>
+
+    <div class="section-title">
+      <span>🎯 Plan de Acción Priorizado para Superar a la Competencia</span>
+    </div>
+    <div class="roadmap-grid" id="roadmapGrid"></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'gbp_auditor_pro_v1';
+
+  const createEmptyProfile = (id, label, isMine = false) => ({
+    id,
+    label,
+    isMine,
+    name: '',
+    primaryCat: '',
+    secondaryCats: '',
+    targetKeywords: '',
+    rating: 0,
+    reviews: 0,
+    recentReviews: 0,
+    replyRate: 0,
+    photos: 0,
+    servicesCount: 0,
+    postFreq: 'none',
+    qaCount: 0,
+    website: '',
+    locationType: 'physical',
+    description: '',
+    hasProducts: false,
+    hasBooking: false,
+    hasHours: true,
+    hasSocials: false,
+    hasAttributes: false
+  });
+
+  let profiles = [
+    createEmptyProfile(0, '⭐ Mi Ficha Principal', true),
+    createEmptyProfile(1, 'Competidor 1', false),
+    createEmptyProfile(2, 'Competidor 2', false),
+    createEmptyProfile(3, 'Competidor 3', false),
+    createEmptyProfile(4, 'Competidor 4', false)
+  ];
+
+  let activeTab = 0;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles));
+  }
+
+  function loadState() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length === 5) {
+          profiles = parsed;
+        }
+      } catch (e) {}
+    }
+  }
+
+  function calculateAudit(p) {
+    if (!p.name && !p.primaryCat && p.reviews === 0) {
+      return { total: 0, reputation: 0, relevance: 0, completeness: 0, activity: 0, kwInTitle: 0, kwInDesc: 0, secCatCount: 0 };
+    }
+
+    const keywords = (p.targetKeywords || profiles[0].targetKeywords || '')
+      .split(',')
+      .map(k => k.trim().toLowerCase())
+      .filter(Boolean);
+
+    const titleLower = (p.name || '').toLowerCase();
+    const descLower = (p.description || '').toLowerCase();
+
+    const kwInTitle = keywords.filter(k => titleLower.includes(k)).length;
+    const kwInDesc = keywords.filter(k => descLower.includes(k)).length;
+    const secCatList = (p.secondaryCats || '').split(',').map(c => c.trim()).filter(Boolean);
+    const secCatCount = secCatList.length;
+
+    // 1. Reputación (Max 30 pts)
+    let repScore = 0;
+    if (p.rating >= 4.8) repScore += 10;
+    else if (p.rating >= 4.5) repScore += 8;
+    else if (p.rating >= 4.0) repScore += 5;
+    else if (p.rating > 0) repScore += 2;
+
+    if (p.reviews >= 100) repScore += 12;
+    else if (p.reviews >= 50) repScore += 10;
+    else if (p.reviews >= 25) repScore += 7;
+    else if (p.reviews >= 10) repScore += 4;
+    else if (p.reviews > 0) repScore += 2;
+
+    repScore += Math.round((Math.min(p.replyRate, 100) / 100) * 8);
+
+    // 2. Relevancia Semántica (Max 30 pts)
+    let relScore = 0;
+    if (p.primaryCat.trim()) relScore += 8;
+    relScore += Math.min(secCatCount * 2, 8); // hasta 4 sec cats = 8 pts
+    relScore += Math.min(kwInTitle * 4, 8);   // keywords en título = hasta 8 pts
+    if (p.description.length >= 500) relScore += 3;
+    else if (p.description.length >= 200) relScore += 1.5;
+    relScore += Math.min(kwInDesc * 1.5, 3);
+
+    // 3. Completitud y Visual (Max 20 pts)
+    let compScore = 0;
+    if (p.website.trim()) compScore += 4;
+    if (p.photos >= 40) compScore += 5;
+    else if (p.photos >= 20) compScore += 3.5;
+    else if (p.photos >= 5) compScore += 2;
+    else if (p.photos > 0) compScore += 1;
+
+    if (p.servicesCount >= 10) compScore += 5;
+    else if (p.servicesCount >= 5) compScore += 3;
+    else if (p.servicesCount > 0) compScore += 1.5;
+
+    if (p.hasProducts) compScore += 2;
+    if (p.hasHours) compScore += 1.5;
+    if (p.hasAttributes) compScore += 1.5;
+    if (p.hasSocials || p.hasBooking) compScore += 1;
+
+    // 4. Actividad y Frescura (Max 20 pts)
+    let actScore = 0;
+    const postMap = { weekly: 10, biweekly: 7, monthly: 4, none: 0 };
+    actScore += postMap[p.postFreq] || 0;
+
+    if (p.recentReviews >= 6) actScore += 7;
+    else if (p.recentReviews >= 3) actScore += 5;
+    else if (p.recentReviews >= 1) actScore += 2.5;
+
+    if (p.qaCount >= 3) actScore += 3;
+    else if (p.qaCount >= 1) actScore += 1.5;
+
+    const total = Math.min(100, Math.round(repScore + relScore + compScore + actScore));
+
+    return {
+      total,
+      reputation: Math.round(repScore),
+      relevance: Math.round(relScore),
+      completeness: Math.round(compScore),
+      activity: Math.round(actScore),
+      kwInTitle,
+      kwInDesc,
+      secCatCount
+    };
+  }
+
+  function renderTabs() {
+    const bar = document.getElementById('tabsBar');
+    bar.innerHTML = '';
+    profiles.forEach((p, idx) => {
+      const audit = calculateAudit(p);
+      const btn = document.createElement('button');
+      btn.className = `tab-btn ${idx === activeTab ? 'active' : ''} ${p.isMine ? 'main-profile' : ''}`;
+      const displayName = p.name ? (p.name.length > 22 ? p.name.slice(0, 22) + '…' : p.name) : p.label;
+      btn.innerHTML = `${p.isMine ? '⭐ ' : ''}${escapeHTML(displayName)} <span class="tab-badge">${audit.total} pts</span>`;
+      btn.onclick = () => {
+        activeTab = idx;
+        renderTabs();
+        populateForm();
+      };
+      bar.appendChild(btn);
+    });
+  }
+
+  function populateForm() {
+    const p = profiles[activeTab];
+    document.getElementById('editorTitle').textContent = p.isMine
+      ? '⭐ Tu Ficha Principal (La que quieres posicionar #1)'
+      : `🎯 ${p.label} ${p.name ? '— ' + p.name : ''}`;
+
+    document.getElementById('rawPaste').value = '';
+    document.getElementById('f_name').value = p.name;
+    document.getElementById('f_primaryCat').value = p.primaryCat;
+    document.getElementById('f_secondaryCats').value = p.secondaryCats;
+    document.getElementById('f_targetKeywords').value = p.targetKeywords || (activeTab > 0 ? profiles[0].targetKeywords : '');
+    document.getElementById('f_rating').value = p.rating || '';
+    document.getElementById('f_reviews').value = p.reviews || '';
+    document.getElementById('f_recentReviews').value = p.recentReviews || '';
+    document.getElementById('f_replyRate').value = p.replyRate || '';
+    document.getElementById('f_photos').value = p.photos || '';
+    document.getElementById('f_servicesCount').value = p.servicesCount || '';
+    document.getElementById('f_postFreq').value = p.postFreq;
+    document.getElementById('f_qaCount').value = p.qaCount || '';
+    document.getElementById('f_website').value = p.website;
+    document.getElementById('f_locationType').value = p.locationType;
+    document.getElementById('f_description').value = p.description;
+    document.getElementById('f_hasProducts').checked = p.hasProducts;
+    document.getElementById('f_hasBooking').checked = p.hasBooking;
+    document.getElementById('f_hasHours').checked = p.hasHours;
+    document.getElementById('f_hasSocials').checked = p.hasSocials;
+    document.getElementById('f_hasAttributes').checked = p.hasAttributes;
+
+    updateDescCounter();
+    updateScorePreview();
+  }
+
+  function syncField(key, val) {
+    profiles[activeTab][key] = val;
+    if (key === 'description') updateDescCounter();
+    saveState();
+    renderTabs();
+    updateScorePreview();
+  }
+
+  function updateDescCounter() {
+    const len = (profiles[activeTab].description || '').length;
+    const el = document.getElementById('descCounter');
+    el.textContent = `${len} / 750 caracteres ${len > 750 ? '⚠️ Excede el límite de Google' : ''}`;
+    el.style.color = len > 750 ? 'var(--danger)' : 'var(--text-muted)';
+  }
+
+  function updateScorePreview() {
+    const audit = calculateAudit(profiles[activeTab]);
+    document.getElementById('profileScorePreview').textContent = `Puntuación Local SEO: ${audit.total} / 100`;
+  }
+
+  function parseRawMapsText() {
+    const raw = document.getElementById('rawPaste').value.trim();
+    if (!raw) {
+      showToast('Pega primero el texto copiado desde Google Maps.');
+      return;
+    }
+
+    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const p = profiles[activeTab];
+
+    // Nombre: suele ser la primera línea relevante que no sea "Resultados" o "Compartir"
+    const ignoreFirst = ['resultados', 'compartir', 'cómo llegar', 'guardar', 'cercano', 'enviar al teléfono'];
+    const candidateName = lines.find(l => l.length > 2 && !ignoreFirst.includes(l.toLowerCase()));
+    if (candidateName && !p.name) p.name = candidateName;
+
+    // Nota media y reseñas (ej. "4,9 (124)" o "4.9\n(124)" o "124 reseñas")
+    const ratingMatch = raw.match(/\b([1-4][.,]\d|5[.,]0)\b/);
+    if (ratingMatch) {
+      p.rating = parseFloat(ratingMatch[1].replace(',', '.'));
+    }
+
+    const revMatch = raw.match(/\((\d[\d.,]*)\)|\b(\d[\d.,]*)\s+reseñas\b/i);
+    if (revMatch) {
+      const numStr = (revMatch[1] || revMatch[2]).replace(/[.,]/g, '');
+      p.reviews = parseInt(numStr, 10) || p.reviews;
+    }
+
+    // URL web
+    const urlMatch = raw.match(/https?:\/\/[^\s]+|www\.[^\s]+/i);
+    if (urlMatch && !urlMatch[0].includes('google.com')) {
+      p.website = urlMatch[0].startsWith('http') ? urlMatch[0] : 'https://' + urlMatch[0];
+    }
+
+    // Detectar señales booleanas
+    if (/productos/i.test(raw)) p.hasProducts = true;
+    if (/reservar|pedir cita|citas/i.test(raw)) p.hasBooking = true;
+    if (/abierto|cierra a las|abre a las|24 horas/i.test(raw)) p.hasHours = true;
+    if (/preguntas y respuestas/i.test(raw)) {
+      const qaMatch = raw.match(/ver las (\d+) preguntas/i);
+      if (qaMatch) p.qaCount = parseInt(qaMatch[1], 10);
+    }
+
+    // Intentar detectar descripción ("De [Nombre]" o bloque largo > 140 chars)
+    const longParagraph = lines.find(l => l.length > 140 && !l.includes('http'));
+    if (longParagraph && !p.description) {
+      p.description = longParagraph.slice(0, 750);
+    }
+
+    saveState();
+    populateForm();
+    renderTabs();
+    showToast('✅ Datos extraídos. Revisa categorías, fotos y servicios.');
+  }
+
+  function runComparison() {
+    const activeProfiles = profiles.filter(p => p.name.trim() !== '' || p.reviews > 0 || p.primaryCat.trim() !== '');
+
+    if (!profiles[0].name.trim()) {
+      showToast('⚠️ Introduce al menos el nombre de Tu Ficha Principal.');
+      activeTab = 0;
+      renderTabs();
+      populateForm();
+      return;
+    }
+
+    if (activeProfiles.length < 2) {
+      showToast('⚠️ Rellena al menos 1 competidor para poder comparar.');
+      return;
+    }
+
+    const audited = activeProfiles.map(p => ({ ...p, audit: calculateAudit(p) }));
+
+    renderScoreCards(audited);
+    renderComparisonTable(audited);
+    renderActionPlan(audited);
+
+    const resSec = document.getElementById('results-section');
+    resSec.style.display = 'block';
+    resSec.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function renderScoreCards(audited) {
+    const grid = document.getElementById('scoreGrid');
+    grid.innerHTML = '';
+
+    audited.forEach(item => {
+      const card = document.createElement('div');
+      card.className = `score-card ${item.isMine ? 'is-mine' : ''}`;
+      card.innerHTML = `
+        <span class="score-tag ${item.isMine ? 'tag-mine' : 'tag-comp'}">${item.isMine ? 'Tu Ficha' : item.label}</span>
+        <h3 title="${escapeHTML(item.name)}">${escapeHTML(item.name)}</h3>
+        <div class="score-value">${item.audit.total} <span>/ 100 pts</span></div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width:${item.audit.total}%; background:${item.isMine ? 'var(--accent)' : '#64748b'}"></div>
+        </div>
+        <div class="mini-stats">
+          <span>⭐ ${item.rating || '—'} (${item.reviews})</span>
+          <span>📸 ${item.photos} fotos</span>
+          <span>🛠️ ${item.servicesCount} serv.</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function renderComparisonTable(audited) {
+    const wrapper = document.getElementById('comparisonTableWrapper');
+    const mine = audited[0];
+    const comps = audited.slice(1);
+
+    const maxReviews = Math.max(...comps.map(c => c.reviews), 0);
+    const maxPhotos = Math.max(...comps.map(c => c.photos), 0);
+    const maxServices = Math.max(...comps.map(c => c.servicesCount), 0);
+
+    const rows = [
+      {
+        label: 'Puntuación Global Local SEO',
+        render: p => `<strong>${p.audit.total} / 100</strong>`
+      },
+      {
+        label: 'Categoría Principal',
+        render: p => escapeHTML(p.primaryCat || '—')
+      },
+      {
+        label: 'Categorías Secundarias',
+        render: p => p.secondaryCats
+          ? `${escapeHTML(p.secondaryCats)} <br><span class="badge badge-win">${p.audit.secCatCount} detectadas</span>`
+          : `<span class="badge badge-lose">0 secundarias</span>`
+      },
+      {
+        label: 'Keywords en Título',
+        render: p => p.audit.kwInTitle > 0
+          ? `<span class="badge badge-win">Sí (${p.audit.kwInTitle} coincidencias)</span>`
+          : `<span class="badge badge-warn">Sin keywords objetivo</span>`
+      },
+      {
+        label: 'Nota Media y Volumen Reseñas',
+        render: p => {
+          const badge = p.isMine
+            ? (p.reviews >= maxReviews ? `<span class="badge badge-win">Líder en volumen</span>` : `<span class="badge badge-lose">-${maxReviews - p.reviews} vs líder</span>`)
+            : '';
+          return `⭐ <strong>${p.rating || 0}</strong> (${p.reviews} reseñas) ${badge}`;
+        }
+      },
+      {
+        label: 'Velocidad Reseñas (Últ. 3 meses)',
+        render: p => `${p.recentReviews} reseñas recientes`
+      },
+      {
+        label: '% Respuesta a Reseñas',
+        render: p => `${p.replyRate}% ${p.replyRate >= 90 ? '<span class="badge badge-win">Óptimo</span>' : '<span class="badge badge-warn">Mejorable</span>'}`
+      },
+      {
+        label: 'Volumen de Fotos',
+        render: p => {
+          const badge = p.isMine
+            ? (p.photos >= maxPhotos ? `<span class="badge badge-win">Líder visual</span>` : `<span class="badge badge-lose">-${maxPhotos - p.photos} vs líder</span>`)
+            : '';
+          return `${p.photos} fotos ${badge}`;
+        }
+      },
+      {
+        label: 'Catálogo de Servicios',
+        render: p => {
+          const badge = p.isMine
+            ? (p.servicesCount >= maxServices ? `<span class="badge badge-win">Completo</span>` : `<span class="badge badge-lose">-${maxServices - p.servicesCount} vs líder</span>`)
+            : '';
+          return `${p.servicesCount} servicios ${badge}`;
+        }
+      },
+      {
+        label: 'Frecuencia Google Posts',
+        render: p => {
+          const labels = { weekly: 'Semanal (Activa)', biweekly: 'Quincenal', monthly: 'Mensual', none: 'Inactiva' };
+          const cls = p.postFreq === 'weekly' || p.postFreq === 'biweekly' ? 'badge-win' : 'badge-warn';
+          return `<span class="badge ${cls}">${labels[p.postFreq]}</span>`;
+        }
+      },
+      {
+        label: 'Descripción ("De la empresa")',
+        render: p => `${p.description.length} / 750 chars (${p.audit.kwInDesc} keywords)`
+      },
+      {
+        label: 'Extras (Productos / Q&A / Web)',
+        render: p => [
+          p.website ? '🌐 Web' : '❌ Sin web',
+          p.hasProducts ? '🛍️ Productos' : '',
+          p.qaCount > 0 ? `❓ ${p.qaCount} Q&A` : '',
+          p.hasAttributes ? '🏷️ Atributos' : ''
+        ].filter(Boolean).join(' · ')
+      }
+    ];
+
+    let html = `<table><thead><tr><th class="metric-label">Factor Analizado</th>`;
+    audited.forEach(p => {
+      html += `<th class="${p.isMine ? 'mine-col' : ''}">${p.isMine ? '⭐ ' : ''}${escapeHTML(p.name)}</th>`;
+    });
+    html += `</tr></thead><tbody>`;
+
+    rows.forEach(r => {
+      html += `<tr><td class="metric-label">${r.label}</td>`;
+      audited.forEach(p => {
+        html += `<td class="${p.isMine ? 'mine-col' : ''}">${r.render(p)}</td>`;
+      });
+      html += `</tr>`;
+    });
+
+    html += `</tbody></table>`;
+    wrapper.innerHTML = html;
+  }
+
+  function renderActionPlan(audited) {
+    const grid = document.getElementById('roadmapGrid');
+    grid.innerHTML = '';
+
+    const mine = audited[0];
+    const comps = audited.slice(1);
+    const actions = [];
+
+    // 1. Categoría principal y secundarias
+    const compPrimaryCats = [...new Set(comps.map(c => c.primaryCat.trim()).filter(Boolean))];
+    const maxSecCats = Math.max(...comps.map(c => c.audit.secCatCount), 0);
+    if (mine.audit.secCatCount < Math.max(3, maxSecCats)) {
+      const compSecSuggestions = [...new Set(
+        comps.flatMap(c => (c.secondaryCats || '').split(',').map(s => s.trim()).filter(Boolean))
+      )].filter(cat => !(mine.secondaryCats || '').toLowerCase().includes(cat.toLowerCase()));
+
+      actions.push({
+        prio: 'alta',
+        title: 'Ampliar Categorías Secundarias',
+        desc: `Tienes ${mine.audit.secCatCount} categorías secundarias frente a un máximo de ${maxSecCats} en tu competencia. Las categorías son el factor de relevancia #1 en el Local Pack.`,
+        target: compSecSuggestions.length
+          ? `Añade categorías detectadas en rivales: ${compSecSuggestions.slice(0, 4).join(', ')}`
+          : `Añade al menos 3-4 categorías secundarias relacionadas con tus servicios.`
+      });
+    }
+
+    if (mine.primaryCat && compPrimaryCats.length && !compPrimaryCats.some(c => c.toLowerCase() === mine.primaryCat.toLowerCase())) {
+      actions.push({
+        prio: 'alta',
+        title: 'Revisar Alineación de Categoría Principal',
+        desc: `Tu categoría principal ("${mine.primaryCat}") difiere de la usada por tus competidores (${compPrimaryCats.join(', ')}).`,
+        target: `Verifica en Google Maps cuál de estas categorías dispara el Local Pack para tus búsquedas clave.`
+      });
+    }
+
+    // 2. Brecha de reseñas
+    const topReviewer = comps.reduce((best, c) => c.reviews > best.reviews ? c : best, { reviews: 0, name: '' });
+    if (topReviewer.reviews > mine.reviews) {
+      const diff = topReviewer.reviews - mine.reviews;
+      const monthlyGoal = Math.max(4, Math.ceil((diff + 5) / 3));
+      actions.push({
+        prio: 'alta',
+        title: `Cerrar Brecha de Reseñas (-${diff} vs ${topReviewer.name})`,
+        desc: `${topReviewer.name} lidera con ${topReviewer.reviews} reseñas frente a tus ${mine.reviews}. Además de volumen, Google premia la velocidad constante.`,
+        target: `Objetivo: conseguir ${monthlyGoal} reseñas nuevas al mes durante 90 días pidiendo que mencionen el servicio y ciudad.`
+      });
+    }
+
+    // 3. Tasa de respuesta a reseñas
+    if (mine.replyRate < 95 && mine.reviews > 0) {
+      actions.push({
+        prio: 'media',
+        title: 'Responder el 100% de las Reseñas con Semántica Local',
+        desc: `Actualmente respondes el ${mine.replyRate}% de tus reseñas. Responder a todas refuerza la confianza del usuario y aporta contexto semántico.`,
+        target: `Responde todas las reseñas pendientes incluyendo de forma natural el servicio prestado y la localidad.`
+      });
+    }
+
+    // 4. Catálogo de servicios
+    const maxServices = Math.max(...comps.map(c => c.servicesCount), 8);
+    if (mine.servicesCount < maxServices) {
+      actions.push({
+        prio: 'alta',
+        title: 'Optimizar Catálogo de Servicios con Descripciones',
+        desc: `Tienes ${mine.servicesCount} servicios cargados frente a ${maxServices} del líder. Cada servicio con su descripción de hasta 300 caracteres mejora el posicionamiento para búsquedas long-tail.`,
+        target: `Crea al menos ${maxServices + 2} servicios específicos con descripción transaccional y ubicación.`
+      });
+    }
+
+    // 5. Fotos
+    const maxPhotos = Math.max(...comps.map(c => c.photos), 25);
+    if (mine.photos < maxPhotos) {
+      const gap = maxPhotos - mine.photos;
+      actions.push({
+        prio: 'media',
+        title: `Superar el Volumen Visual (+${gap + 5} fotos)`,
+        desc: `Tu ficha tiene ${mine.photos} fotos frente a ${maxPhotos} del competidor más visual. Google Vision analiza el contenido de las imágenes reales del negocio.`,
+        target: `Sube 3-4 fotos reales por semana (equipo, trabajos realizados, entorno local) hasta superar las ${maxPhotos + 5} imágenes.`
+      });
+    }
+
+    // 6. Publicaciones (Google Posts)
+    if (mine.postFreq === 'none' || mine.postFreq === 'monthly') {
+      actions.push({
+        prio: 'media',
+        title: 'Activar Calendario Semanal de Google Posts',
+        desc: `Tu frecuencia actual de publicaciones es baja. Publicar novedades semanales envía señales constantes de actividad y mejora el CTR de la ficha.`,
+        target: `Publica 1 post semanal con foto propia, keyword local en el primer párrafo y botón CTA hacia tu web.`
+      });
+    }
+
+    // 7. Descripción y Keywords
+    if (mine.description.length < 600 || mine.audit.kwInDesc < 2) {
+      actions.push({
+        prio: 'media',
+        title: 'Reescribir Descripción de 750 Caracteres',
+        desc: `Tu descripción usa ${mine.description.length}/750 caracteres y contiene ${mine.audit.kwInDesc} palabras clave objetivo.`,
+        target: `Redacta un texto persuasivo de 700-750 caracteres integrando tus servicios principales, propuesta de valor y áreas geográficas.`
+      });
+    }
+
+    // 8. Productos y Q&A
+    if (!mine.hasProducts || mine.qaCount < 3) {
+      actions.push({
+        prio: 'baja',
+        title: 'Desplegar Sección Productos y Preguntas Frecuentes (Q&A)',
+        desc: `Los bloques de Productos (incluso para servicios empaquetados) y Q&A ocupan espacio visual privilegiado en móvil y filtran objeciones.`,
+        target: `Crea 4-6 "Productos" con tus servicios estrella y publica 4 preguntas frecuentes respondidas desde tu perfil de propietario.`
+      });
+    }
+
+    if (actions.length === 0) {
+      actions.push({
+        prio: 'baja',
+        title: '¡Lideras todas las métricas clave!',
+        desc: 'Tu ficha supera o iguala a los 4 competidores en relevancia, reputación y actividad.',
+        target: 'Mantén un ritmo constante de 2-4 reseñas mensuales y 1 publicación semanal para blindar tu posición #1.'
+      });
+    }
+
+    actions.forEach(act => {
+      const card = document.createElement('div');
+      card.className = `roadmap-card prio-${act.prio}`;
+      card.innerHTML = `
+        <span class="prio-pill">Prioridad ${act.prio}</span>
+        <h4>${escapeHTML(act.title)}</h4>
+        <p>${escapeHTML(act.desc)}</p>
+        <div class="roadmap-target">✅ ${escapeHTML(act.target)}</div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function exportJSON() {
+    const blob = new Blob([JSON.stringify(profiles, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `comparativa-gmb-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('📥 Archivo JSON descargado.');
+  }
+
+  function importJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const data = JSON.parse(e.target.result);
+        if (Array.isArray(data) && data.length === 5) {
+          profiles = data;
+          saveState();
+          renderTabs();
+          populateForm();
+          runComparison();
+          showToast('✅ Auditoría importada correctamente.');
+        } else {
+          showToast('❌ Formato JSON no válido.');
+        }
+      } catch (err) {
+        showToast('❌ Error al leer el archivo JSON.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function exportCSV() {
+    const activeProfiles = profiles.filter(p => p.name.trim() !== '' || p.reviews > 0);
+    if (!activeProfiles.length) return;
+
+    const headers = ['Ficha', 'Tipo', 'Score', 'Categoria Principal', 'Categorias Secundarias', 'Nota', 'Resenas', 'Resenas 3m', '% Respuesta', 'Fotos', 'Servicios', 'Posts', 'Web'];
+    const rows = activeProfiles.map(p => {
+      const a = calculateAudit(p);
+      return [
+        `"${p.name.replace(/"/g, '""')}"`,
+        p.isMine ? 'Principal' : 'Competidor',
+        a.total,
+        `"${p.primaryCat.replace(/"/g, '""')}"`,
+        `"${p.secondaryCats.replace(/"/g, '""')}"`,
+        p.rating,
+        p.reviews,
+        p.recentReviews,
+        p.replyRate + '%',
+        p.photos,
+        p.servicesCount,
+        p.postFreq,
+        `"${p.website}"`
+      ].join(',');
+    });
+
+    const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `auditoria-local-seo-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('📥 CSV exportado.');
+  }
+
+  function resetAll() {
+    if (!confirm('¿Seguro que quieres borrar todas las fichas cargadas?')) return;
+    profiles = [
+      createEmptyProfile(0, '⭐ Mi Ficha Principal', true),
+      createEmptyProfile(1, 'Competidor 1', false),
+      createEmptyProfile(2, 'Competidor 2', false),
+      createEmptyProfile(3, 'Competidor 3', false),
+      createEmptyProfile(4, 'Competidor 4', false)
+    ];
+    activeTab = 0;
+    saveState();
+    renderTabs();
+    populateForm();
+    document.getElementById('results-section').style.display = 'none';
+    showToast('🗑️ Datos reiniciados.');
+  }
+
+  function loadDemoData() {
+    profiles = [
+      {
+        ...createEmptyProfile(0, '⭐ Mi Ficha Principal', true),
+        name: 'Consultoría SEO Barcelona — Estudio Digital',
+        primaryCat: 'Consultor SEO',
+        secondaryCats: 'Agencia de marketing',
+        targetKeywords: 'seo, barcelona, consultor, posicionamiento',
+        rating: 4.9,
+        reviews: 34,
+        recentReviews: 4,
+        replyRate: 100,
+        photos: 18,
+        servicesCount: 6,
+        postFreq: 'monthly',
+        qaCount: 1,
+        website: 'https://ejemplo-seo.es',
+        description: 'Consultor SEO en Barcelona especializado en posicionamiento web para pymes y tiendas online.',
+        hasProducts: false,
+        hasBooking: true,
+        hasHours: true,
+        hasSocials: true,
+        hasAttributes: true
+      },
+      {
+        ...createEmptyProfile(1, 'Competidor 1', false),
+        name: 'Agencia SEO y Marketing Barcelona Top',
+        primaryCat: 'Agencia de marketing',
+        secondaryCats: 'Servicio de marketing por Internet, Diseñador de sitios web, Agencia de publicidad',
+        targetKeywords: 'seo, barcelona, consultor, posicionamiento',
+        rating: 4.8,
+        reviews: 92,
+        recentReviews: 9,
+        replyRate: 95,
+        photos: 64,
+        servicesCount: 14,
+        postFreq: 'weekly',
+        qaCount: 4,
+        website: 'https://competidor1-seo.es',
+        description: 'Agencia líder en posicionamiento SEO en Barcelona, auditorías técnicas, linkbuilding y diseño web orientado a conversión.',
+        hasProducts: true,
+        hasBooking: true,
+        hasHours: true,
+        hasSocials: true,
+        hasAttributes: true
+      },
+      {
+        ...createEmptyProfile(2, 'Competidor 2', false),
+        name: 'Posicionamiento Web BCN Expertos',
+        primaryCat: 'Servicio de marketing por Internet',
+        secondaryCats: 'Agencia de marketing, Consultor de marketing',
+        targetKeywords: 'seo, barcelona, consultor, posicionamiento',
+        rating: 4.7,
+        reviews: 58,
+        recentReviews: 5,
+        replyRate: 70,
+        photos: 32,
+        servicesCount: 10,
+        postFreq: 'biweekly',
+        qaCount: 2,
+        website: 'https://competidor2-seo.es',
+        description: 'Especialistas en SEO local y nacional en Barcelona para empresas B2B y eCommerce.',
+        hasProducts: true,
+        hasBooking: false,
+        hasHours: true,
+        hasSocials: false,
+        hasAttributes: false
+      },
+      createEmptyProfile(3, 'Competidor 3', false),
+      createEmptyProfile(4, 'Competidor 4', false)
+    ];
+    activeTab = 0;
+    saveState();
+    renderTabs();
+    populateForm();
+    runComparison();
+    showToast('📊 Datos de ejemplo cargados.');
+  }
+
+  function escapeHTML(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Inicialización
+  loadState();
+  renderTabs();
+  populateForm();
+</script>
+
+</body>
+</html>

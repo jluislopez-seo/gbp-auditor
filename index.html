@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GBP Auditor Pro v1.4 — Comparador Local SEO para Google Maps</title>
+  <title>GBP Auditor Pro v1.5 — Comparador Local SEO para Google Maps</title>
   <style>
     :root {
       --primary: #06402b;
@@ -110,6 +110,13 @@
     }
     .bookmarklet-btn:hover { background: #fbbf24; }
 
+    .btn-script {
+      background: #3b82f6;
+      color: #fff;
+      border-color: #2563eb;
+    }
+    .btn-script:hover { background: #2563eb; }
+
     .btn-primary {
       background: var(--accent);
       color: #fff;
@@ -164,17 +171,17 @@
 
     .method-pills {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
     }
 
     .method-pill {
       background: var(--bg);
       border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 5px;
-      font-size: 0.78rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
       color: var(--text);
     }
 
@@ -638,11 +645,12 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <h1>📍 GBP Auditor Pro <span class="version-pill">v1.4 · Build 2026-12-01</span></h1>
-      <span>Extractor de categorías ocultas & Comparador Local SEO para Google Maps</span>
+      <h1>📍 GBP Auditor Pro <span class="version-pill">v1.5 · Build 2026-12-01</span></h1>
+      <span>Extractor Anti-CSP de categorías ocultas & Comparador Local SEO</span>
     </div>
     <div class="toolbar">
-      <a class="bookmarklet-btn" id="bookmarkletLink" title="Arrastra este botón naranja a tu barra de favoritos de Chrome/Opera">🕵️ Extraer Ficha GBP (Arrastrar)</a>
+      <button class="btn-script" onclick="copyConsoleExtractor()">📋 Copiar Script Extractor (Consola F12)</button>
+      <a class="bookmarklet-btn" id="bookmarkletLink" title="Arrastra a marcadores (si Google bloquea el bookmarklet, usa el botón azul de Consola F12)">🕵️ Bookmarklet GBP</a>
       <button class="btn-outline-light" onclick="loadDemoData()">Cargar demo</button>
       <button class="btn-outline-light" onclick="exportJSON()">Exportar JSON</button>
       <button class="btn-outline-light" onclick="document.getElementById('importFile').click()">Importar JSON</button>
@@ -656,11 +664,14 @@
 
   <div class="instructions-banner">
     <div>
-      <strong>Cómo destripar una ficha de Google Maps (v1.4):</strong>
+      <strong>Cómo extraer TODOS los datos y categorías ocultas de Google Maps (100% infalible en Chrome/Opera):</strong>
       <div class="method-pills">
-        <span class="method-pill"><strong>Método 1 (Bookmarklet 1-Clic — El más preciso):</strong> Arrastra el botón naranja <em>🕵️ Extraer Ficha GBP</em> a tu barra de marcadores. Abre la ficha en Google Maps, pulsa el marcador y luego haz <code>Ctrl+V</code> abajo.</span>
-        <span class="method-pill"><strong>Método 2 (Código Fuente HTML):</strong> En la ficha de Maps pulsa <code>Ctrl+U</code> → <code>Ctrl+A</code> → <code>Ctrl+C</code> y pégalo abajo.</span>
-        <span class="method-pill"><strong>Método 3 (Texto Visible):</strong> Selecciona la ficha en Maps con <code>Ctrl+A</code> → <code>Ctrl+C</code> y pégalo abajo.</span>
+        <div class="method-pill">
+          <strong>Método Infalible (Salta bloqueo CSP de Google):</strong> Pulsa el botón azul <strong>📋 Copiar Script Extractor</strong> arriba → Ve a la ficha abierta en Google Maps → Pulsa <code>F12</code> (abre Consola) → Pega (<code>Ctrl+V</code>) y pulsa <code>Enter</code> → Vuelve aquí y haz <code>Ctrl+V</code> en el recuadro verde.
+        </div>
+        <div class="method-pill">
+          <strong>Método Rápido (Texto visible):</strong> En la ficha de Google Maps selecciona el panel lateral con el ratón (o <code>Ctrl+A</code> → <code>Ctrl+C</code>) y pégalo abajo.
+        </div>
       </div>
     </div>
     <div>
@@ -680,11 +691,11 @@
 
     <div class="paste-box">
       <div class="paste-box-header">
-        <label for="rawPaste">🧬 Extractor Universal v1.4 (Pega aquí el resultado del Bookmarklet, el Código Fuente <code>Ctrl+U</code>, el Enlace o el Texto de Maps)</label>
-        <span class="mode-indicator" id="detectedModeBadge">v1.4 · Listo para pegar</span>
+        <label for="rawPaste">🧬 Pegado Universal v1.5 (Pega aquí el resultado del Script Extractor, del Bookmarklet, el Código Fuente o el Texto de Maps)</label>
+        <span class="mode-indicator" id="detectedModeBadge">v1.5 · Esperando pegado...</span>
       </div>
       <div class="paste-controls">
-        <textarea id="rawPaste" placeholder="Haz clic aquí y pulsa Ctrl+V para pegar lo que hayas copiado de Google Maps..." onpaste="setTimeout(smartExtract, 80)"></textarea>
+        <textarea id="rawPaste" placeholder="Haz clic aquí y pulsa Ctrl+V..." onpaste="setTimeout(smartExtract, 80)"></textarea>
         <button class="btn-primary" type="button" onclick="smartExtract()">🔍 Destripar Ahora</button>
       </div>
       <div class="parse-feedback" id="parseFeedback"></div>
@@ -703,7 +714,7 @@
 
       <div class="form-group">
         <label>Categorías Secundarias (Visibles + Ocultas)</label>
-        <input type="text" id="f_secondaryCats" placeholder="Se rellenan solas con el Bookmarklet o Código Fuente..." oninput="syncField('secondaryCats', this.value)" />
+        <input type="text" id="f_secondaryCats" placeholder="Se rellenan solas al usar el Script Extractor..." oninput="syncField('secondaryCats', this.value)" />
         <small>Google permite hasta 9 categorías secundarias.</small>
       </div>
 
@@ -791,7 +802,7 @@
 
     <div class="action-bar">
       <div style="font-size:0.82rem; color:var(--text-muted);">
-        💾 Guardado automático en navegador (v1.4). Rellena tu ficha y al menos 1 competidor.
+        💾 Guardado automático en navegador (v1.5). Rellena tu ficha y al menos 1 competidor.
       </div>
       <button class="btn-cta" onclick="runComparison()">🚀 Destripar Fichas y Generar Plan de Mejora</button>
     </div>
@@ -825,66 +836,26 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const APP_VERSION = 'v1.4';
-  const STORAGE_KEY = 'gbp_auditor_pro_v1_4';
+  const APP_VERSION = 'v1.5';
+  const STORAGE_KEY = 'gbp_auditor_pro_v1_5';
 
-  // Bookmarklet sin comentarios de línea y correctamente codificado para Chrome/Opera
-  (function initBookmarklet() {
-    const fnStr = `
-      (function(){
-        try {
-          var html = document.documentElement.innerHTML;
-          var h1 = document.querySelector('h1');
-          var name = h1 ? h1.innerText.trim() : document.title.replace(/\\s*-\\s*Google\\s*Maps.*$/i, '').trim();
-          var cats = [];
-          var catBtn = document.querySelector('button[jsaction*="category"]');
-          if (catBtn && catBtn.innerText) {
-            cats.push(catBtn.innerText.trim());
-          }
-          var gcidRegex = /\\["gcid:[^"]+",\\s*"([^"\\\\]+)"/g;
-          var m;
-          while ((m = gcidRegex.exec(html)) !== null) {
-            var c = m[1].trim();
-            if (c && cats.indexOf(c) === -1) cats.push(c);
-          }
-          var ratingEl = document.querySelector('div.F7nice span[aria-hidden="true"]');
-          var rating = ratingEl ? parseFloat(ratingEl.innerText.replace(',', '.')) : 0;
-          var revEl = document.querySelector('div.F7nice span[aria-label*="rese"], div.F7nice span[aria-label*="review"], div.F7nice span[aria-label*="opinion"]');
-          var reviews = revEl ? parseInt(revEl.innerText.replace(/[^0-9]/g, ''), 10) : 0;
-          var webEl = document.querySelector('a[data-item-id="authority"]');
-          var website = webEl ? webEl.href : '';
-          var descEl = document.querySelector('div.PYvSYb');
-          var description = descEl ? descEl.innerText.trim() : '';
-          var payload = JSON.stringify({
-            __gbp_auditor__: true,
-            name: name,
-            primaryCat: cats[0] || '',
-            secondaryCats: cats.slice(1).join(', '),
-            rating: rating || 0,
-            reviews: reviews || 0,
-            website: website,
-            description: description,
-            hasProducts: !!document.querySelector('[aria-label*="Productos"], [aria-label*="Products"]'),
-            hasBooking: !!document.querySelector('[data-item-id*="action:"]'),
-            hasHours: !!document.querySelector('[data-item-id="oh"]')
-          });
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(payload).then(function() {
-              alert('✅ Ficha copiada (' + name + ')\\nCategorías: ' + (cats.join(', ') || 'No detectadas') + '\\n\\nAhora ve al Comparador GBP v1.4 y haz Ctrl+V.');
-            }).catch(function() {
-              window.prompt('Copia este código (Ctrl+C) y pégalo en el Comparador GBP:', payload);
-            });
-          } else {
-            window.prompt('Copia este código (Ctrl+C) y pégalo en el Comparador GBP:', payload);
-          }
-        } catch (err) {
-          alert('Error en extractor GBP: ' + err.message);
-        }
-      })();
-    `;
-    const minified = fnStr.replace(/\n/g, ' ').replace(/\s{2,}/g, ' ').trim();
-    document.getElementById('bookmarkletLink').href = 'javascript:' + encodeURIComponent(minified);
-  })();
+  // Script extractor puro ASCII (sin caracteres unicode que rompan bookmarklets en Opera/Chrome)
+  const EXTRACTOR_SCRIPT = `(function(){try{var html=document.documentElement.innerHTML;var h1=document.querySelector('h1');var name=h1?h1.innerText.trim():document.title.replace(/\\s*[-\\u00b7]\\s*Google\\s*Maps.*$/i,'').trim();var cats=[];var catBtn=document.querySelector('button[jsaction*="category"]');if(catBtn&&catBtn.innerText){cats.push(catBtn.innerText.trim());}var gcidRe=/\\["gcid:[^"]+",\\s*"([^"\\\\]+)"/g;var m;while((m=gcidRe.exec(html))!==null){var c=m[1].trim();if(c&&cats.indexOf(c)===-1)cats.push(c);}if(cats.length<=1&&name){var esc=name.replace(/[.*+?^\${}()|[\\]\\\\]/g,'\\\\$&');var near=html.match(new RegExp('"'+esc+'"[\\\\s\\\\S]{0,1800}?\\\\[\\\\[("[^"\\\\]{3,55}"(?:,"[^"\\\\]{3,55}")+)\\\\]','i'));if(near&&near[1]){var items=near[1].match(/"([^"\\\\]{3,55})"/g)||[];items.forEach(function(it){var cl=it.replace(/"/g,'').trim();if(cl&&cats.indexOf(cl)===-1&&!/http|www\\.|google|ChIJ|0x/i.test(cl))cats.push(cl);});}}var rEl=document.querySelector('div.F7nice span[aria-hidden="true"]');var rating=rEl?parseFloat(rEl.innerText.replace(',','.')):0;var revEl=document.querySelector('div.F7nice span[aria-label*="rese"],div.F7nice span[aria-label*="review"],div.F7nice span[aria-label*="opinion"]');var reviews=revEl?parseInt(revEl.innerText.replace(/[^0-9]/g,''),10):0;var webEl=document.querySelector('a[data-item-id="authority"]');var website=webEl?webEl.href:'';var photoBtn=document.querySelector('button[aria-label*="foto"],button[aria-label*="photo"]');var photos=0;if(photoBtn){var pm=photoBtn.innerText.match(/(\\d[\\d.,]*)/);if(pm)photos=parseInt(pm[1].replace(/[.,]/g,''),10);}var descEl=document.querySelector('div.PYvSYb');var description=descEl?descEl.innerText.trim():'';var payload=JSON.stringify({__gbp_auditor__:true,name:name,primaryCat:cats[0]||'',secondaryCats:cats.slice(1).join(', '),rating:rating||0,reviews:reviews||0,photos:photos||0,website:website,description:description,hasProducts:!!document.querySelector('[aria-label*="Productos"],[aria-label*="Products"]'),hasBooking:!!document.querySelector('[data-item-id*="action:"]'),hasHours:!!document.querySelector('[data-item-id="oh"]')});if(typeof copy==='function'){copy(payload);alert('OK! Ficha extraida: '+name+'\\nCategorias ('+cats.length+'): '+(cats.join(', ')||'Ninguna')+'\\n\\nVuelve al Comparador GBP y haz Ctrl+V.');}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(payload).then(function(){alert('OK! Ficha extraida: '+name+'\\nCategorias ('+cats.length+'): '+(cats.join(', ')||'Ninguna')+'\\n\\nVuelve al Comparador GBP y haz Ctrl+V.');}).catch(function(){window.prompt('Copia este JSON (Ctrl+C) y pegalo en el Comparador GBP:',payload);});}else{window.prompt('Copia este JSON (Ctrl+C) y pegalo en el Comparador GBP:',payload);}}catch(e){alert('Error: '+e.message);}})();`;
+
+  // Asignar tanto al Bookmarklet como al botón de copiar para consola
+  document.getElementById('bookmarkletLink').href = 'javascript:' + EXTRACTOR_SCRIPT;
+
+  function copyConsoleExtractor() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(EXTRACTOR_SCRIPT).then(() => {
+        showToast('📋 Script copiado. Abre la ficha en Google Maps, pulsa F12 -> Consola -> Ctrl+V -> Enter.');
+      }).catch(() => {
+        window.prompt('Copia este script (Ctrl+C) y pégalo en la Consola (F12) de Google Maps:', EXTRACTOR_SCRIPT);
+      });
+    } else {
+      window.prompt('Copia este script (Ctrl+C) y pégalo en la Consola (F12) de Google Maps:', EXTRACTOR_SCRIPT);
+    }
+  }
 
   const createEmptyProfile = (id, label, isMine = false) => ({
     id,
@@ -926,7 +897,7 @@
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3400);
+    setTimeout(() => t.classList.remove('show'), 4200);
   }
 
   function saveState() {
@@ -1051,7 +1022,7 @@
       : `🎯 ${p.label} ${p.name ? '— ' + p.name : ''}`;
 
     document.getElementById('parseFeedback').style.display = 'none';
-    document.getElementById('detectedModeBadge').textContent = `${APP_VERSION} · Listo para pegar`;
+    document.getElementById('detectedModeBadge').textContent = `${APP_VERSION} · Esperando pegado...`;
     document.getElementById('f_name').value = p.name;
     document.getElementById('f_primaryCat').value = p.primaryCat;
     document.getElementById('f_secondaryCats').value = p.secondaryCats;
@@ -1097,59 +1068,59 @@
     document.getElementById('profileScorePreview').textContent = `Puntuación Local SEO: ${audit.total} / 100`;
   }
 
-  function decodeEntitiesAndEscapes(str) {
-    const txt = document.createElement('textarea');
-    let unescaped = str
-      .replace(/\\u003d/gi, '=')
-      .replace(/\\u0026/gi, '&')
-      .replace(/\\u0027/gi, "'")
-      .replace(/\\u0022/gi, '"')
-      .replace(/\\x([0-9a-fA-F]{2})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
-      .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
-    txt.innerHTML = unescaped;
-    return txt.value;
-  }
-
   function smartExtract() {
     const raw = document.getElementById('rawPaste').value.trim();
     if (!raw) {
-      showToast('Pega primero el JSON del bookmarklet, el código fuente o el texto de Maps.');
+      showToast('Pega primero el JSON del extractor o el texto de Google Maps.');
       return;
     }
 
     const modeBadge = document.getElementById('detectedModeBadge');
 
-    if (raw.startsWith('{') && raw.includes('__gbp_auditor__')) {
-      modeBadge.textContent = `${APP_VERSION} · Bookmarklet JSON`;
-      extractFromBookmarklet(raw);
+    // MODO 1: JSON del Script Extractor / Bookmarklet (soporta comillas simples o dobles)
+    if (raw.includes('__gbp_auditor__')) {
+      modeBadge.textContent = `${APP_VERSION} · JSON Extractor GBP`;
+      extractFromExtractorPayload(raw);
       return;
     }
 
+    // MODO 2: Enlace directo de Google Maps
     if (/^https?:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(raw) && raw.split(/\s+/).length === 1) {
       modeBadge.textContent = `${APP_VERSION} · Enlace de Google Maps`;
       extractFromMapsUrl(raw);
       return;
     }
 
+    // MODO 3: Código fuente HTML
     if (raw.includes('<!DOCTYPE') || raw.includes('<html') || raw.includes('APP_INITIALIZATION_STATE') || raw.includes('og:title') || raw.includes('gcid:')) {
       modeBadge.textContent = `${APP_VERSION} · Código Fuente HTML`;
       extractFromSourceCode(raw);
       return;
     }
 
+    // MODO 4: Texto copiado de Google Maps
     modeBadge.textContent = `${APP_VERSION} · Texto Visible de Maps`;
     extractFromVisibleText(raw);
   }
 
-  function extractFromBookmarklet(raw) {
+  function extractFromExtractorPayload(raw) {
     try {
-      const data = JSON.parse(raw);
+      // Si el usuario pegó el output de console.log con comillas envolventes, limpiarlas
+      let cleaned = raw.trim();
+      if ((cleaned.startsWith("'") && cleaned.endsWith("'")) || (cleaned.startsWith('"') && cleaned.endsWith('"'))) {
+        cleaned = cleaned.slice(1, -1).replace(/\\"/g, '"');
+      }
+      const jsonStart = cleaned.indexOf('{');
+      const jsonEnd = cleaned.lastIndexOf('}');
+      const data = JSON.parse(cleaned.slice(jsonStart, jsonEnd + 1));
+
       const p = profiles[activeTab];
       if (data.name) p.name = data.name;
       if (data.primaryCat) p.primaryCat = data.primaryCat;
-      if (data.secondaryCats) p.secondaryCats = data.secondaryCats;
+      if (data.secondaryCats !== undefined) p.secondaryCats = data.secondaryCats;
       if (data.rating) p.rating = data.rating;
       if (data.reviews) p.reviews = data.reviews;
+      if (data.photos) p.photos = data.photos;
       if (data.website) p.website = data.website;
       if (data.description) p.description = data.description.slice(0, 750);
       if (data.hasProducts) p.hasProducts = true;
@@ -1166,16 +1137,17 @@
         [
           p.name ? `Nombre: ${p.name}` : '',
           p.primaryCat ? `Cat. Principal: ${p.primaryCat}` : '',
-          p.secondaryCats ? `Secundarias: ${p.secondaryCats}` : '',
+          p.secondaryCats ? `Secundarias (${allCats.length - 1}): ${p.secondaryCats}` : '0 secundarias',
           p.rating ? `Nota: ${p.rating}` : '',
           p.reviews ? `Reseñas: ${p.reviews}` : '',
+          p.photos ? `Fotos: ${p.photos}` : '',
           p.website ? `Web: ${p.website}` : ''
         ].filter(Boolean),
         allCats
       );
-      showToast('✅ Ficha y categorías extraídas desde el Bookmarklet.');
+      showToast(`✅ ¡Ficha destripada! ${allCats.length} categorías extraídas.`);
     } catch (e) {
-      showToast('❌ Error leyendo el JSON del Bookmarklet: ' + e.message);
+      showToast('❌ Error procesando el JSON pegado: ' + e.message);
     }
   }
 
@@ -1195,9 +1167,9 @@
     const fb = document.getElementById('parseFeedback');
     fb.style.display = 'block';
     fb.innerHTML = `
-      🔗 <strong>Enlace de Google Maps detectado${extractedName ? ': "' + escapeHTML(extractedName) + '"' : ''}.</strong><br>
+      🔗 <strong>Enlace detectado${extractedName ? ': "' + escapeHTML(extractedName) + '"' : ''}.</strong><br>
       <span style="color:var(--text-muted)">
-        Para extraer las categorías secundarias ocultas de este enlace: ábrelo en el navegador y pulsa el botón naranja <strong>🕵️ Extraer Ficha GBP</strong> (arrástralo antes a tu barra de marcadores), o pulsa <code>Ctrl+U</code> → <code>Ctrl+A</code> → <code>Ctrl+C</code> y pégalo aquí.
+        Para sacar sus categorías ocultas, abre ese enlace en Google Maps, pulsa el botón azul <strong>📋 Copiar Script Extractor</strong> de arriba, abre la consola de Chrome/Opera (<code>F12</code> → <code>Consola</code>), pégalo y pulsa <code>Enter</code>.
       </span>
     `;
     showToast('🔗 Nombre extraído del enlace.');
@@ -1206,9 +1178,16 @@
   function extractFromSourceCode(raw) {
     const p = profiles[activeTab];
     const detected = [];
-    const decoded = decodeEntitiesAndEscapes(raw);
+    const txt = document.createElement('textarea');
+    txt.innerHTML = raw
+      .replace(/\\u003d/gi, '=')
+      .replace(/\\u0026/gi, '&')
+      .replace(/\\u0027/gi, "'")
+      .replace(/\\u0022/gi, '"')
+      .replace(/\\x([0-9a-fA-F]{2})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+      .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+    const decoded = txt.value;
 
-    // 1. Extraer meta tags sin importar el orden de atributos (content antes o después de property)
     const metaTags = [...decoded.matchAll(/<meta\s+[^>]*>/gi)].map(m => m[0]);
     let ogTitleVal = '';
     let ogDescVal = '';
@@ -1233,36 +1212,15 @@
       }
     }
 
-    if (!p.name) {
-      const titleTag = decoded.match(/<title>([^<]+)<\/title>/i);
-      if (titleTag && titleTag[1]) {
-        const cleanTitle = titleTag[1].replace(/\s*[-·]\s*Google\s*Maps.*$/i, '').trim();
-        if (cleanTitle && cleanTitle.toLowerCase() !== 'google maps') {
-          p.name = cleanTitle;
-          detected.push(`Nombre: ${p.name}`);
-        }
-      }
-    }
-
-    // 2. Categorías desde og:description ("★★★★★ · Categoría · Dirección")
     const foundCategories = [];
     if (ogDescVal && ogDescVal.includes('·')) {
-      const parts = ogDescVal.split('·').map(s => s.trim());
-      parts.forEach(part => {
-        if (
-          part &&
-          !part.includes('★') &&
-          !/\d{5}/.test(part) &&
-          !/^carrer|^calle|^av\.|^avenida|^plaza|^plaça|^c\//i.test(part) &&
-          part.length >= 3 &&
-          part.length <= 60
-        ) {
+      ogDescVal.split('·').map(s => s.trim()).forEach(part => {
+        if (part && !part.includes('★') && !/\d{5}/.test(part) && part.length >= 3 && part.length <= 60) {
           if (!foundCategories.includes(part)) foundCategories.push(part);
         }
       });
     }
 
-    // 3. Buscar categorías en el JSON interno de Google Maps (gcid y arrays de categorías)
     const gcidPattern = /\["gcid:[^"]+",\s*"([^"\\]+)"/g;
     let match;
     while ((match = gcidPattern.exec(decoded)) !== null) {
@@ -1272,24 +1230,8 @@
       }
     }
 
-    // Buscar arrays consecutivos de strings que representen categorías cerca del nombre del negocio
-    if (p.name) {
-      const escapedName = p.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const nearNameRegex = new RegExp(`"${escapedName}"[\\s\\S]{0,1500}?\\[\\[("[^"\\\\]{3,55}"(?:,"[^"\\\\]{3,55}")+)\\]`, 'i');
-      const nearMatch = decoded.match(nearNameRegex);
-      if (nearMatch && nearMatch[1]) {
-        const rawList = nearMatch[1].match(/"([^"\\]{3,55})"/g) || [];
-        rawList.forEach(item => {
-          const clean = item.replace(/"/g, '').trim();
-          if (clean && !foundCategories.includes(clean) && !/http|www\.|google|ChIJ|0x/i.test(clean)) {
-            foundCategories.push(clean);
-          }
-        });
-      }
-    }
-
     const filteredCats = foundCategories.filter(c =>
-      !/^(Google|Maps|Cerrar|Abrir|Buscar|Guardar|Compartir|España|Spain|Catalunya|Cataluña)$/i.test(c)
+      !/^(Google|Maps|Cerrar|Abrir|Buscar|Guardar|Compartir|España|Spain)$/i.test(c)
     ).slice(0, 10);
 
     if (filteredCats.length > 0) {
@@ -1301,43 +1243,11 @@
       }
     }
 
-    // 4. Nota y reseñas desde JSON interno
-    const ratingJsonMatch = decoded.match(/\[null,\s*([1-4]\.\d|5(?:\.0)?)\s*,\s*(\d{1,6})\s*\]/);
-    if (ratingJsonMatch) {
-      p.rating = parseFloat(ratingJsonMatch[1]);
-      p.reviews = parseInt(ratingJsonMatch[2], 10);
-      detected.push(`Nota: ${p.rating} (${p.reviews} reseñas)`);
-    } else {
-      const revTextMatch = decoded.match(/(\d[\d.,]*)\s+(?:reseñas|opiniones)/i);
-      if (revTextMatch) {
-        p.reviews = parseInt(revTextMatch[1].replace(/[.,]/g, ''), 10);
-        detected.push(`Reseñas: ${p.reviews}`);
-      }
-    }
-
-    // 5. Sitio Web
-    const webMatches = decoded.match(/https?:\/\/(?!(?:www\.)?(?:google|gstatic|googleapis|googleusercontent|ggpht|youtube|w3|schema)\.[a-z]+)[a-z0-9.-]+\.[a-z]{2,}(?:\/[^\s"'\\<>]*)?/gi);
-    if (webMatches && webMatches.length > 0) {
-      const cleanWeb = webMatches.find(u => !/facebook\.com|instagram\.com|twitter\.com|x\.com|linkedin\.com|tiktok\.com/i.test(u)) || webMatches[0];
-      p.website = cleanWeb;
-      detected.push(`Web: ${p.website}`);
-    }
-
-    if (/instagram\.com|facebook\.com|linkedin\.com|youtube\.com|tiktok\.com/i.test(decoded)) {
-      p.hasSocials = true;
-    }
-
     document.getElementById('rawPaste').value = '';
     saveState();
     populateForm();
     renderTabs();
-
-    renderExtractionFeedback(detected, filteredCats, ogTitleVal || ogDescVal ? `Meta detectado: ${ogTitleVal} | ${ogDescVal}` : '');
-    if (detected.length > 0) {
-      showToast(`✅ ${detected.length} datos extraídos del código fuente.`);
-    } else {
-      showToast('⚠️ HTML sin datos de ficha. Usa el Bookmarklet naranja sobre la ficha abierta en Maps.');
-    }
+    renderExtractionFeedback(detected, filteredCats);
   }
 
   function extractFromVisibleText(raw) {
@@ -1496,7 +1406,7 @@
     }
   }
 
-  function renderExtractionFeedback(detected, categories = [], debugNote = '') {
+  function renderExtractionFeedback(detected, categories = []) {
     const fb = document.getElementById('parseFeedback');
     fb.style.display = 'block';
 
@@ -1513,14 +1423,12 @@
       fb.innerHTML = `
         ✅ <strong>Extracción completada (${APP_VERSION}):</strong> ${detected.map(escapeHTML).join(' · ')}
         ${catsHtml}
-        ${debugNote ? `<div style="margin-top:5px; font-size:0.74rem; color:var(--text-muted)">${escapeHTML(debugNote)}</div>` : ''}
       `;
     } else {
       fb.innerHTML = `
-        ⚠️ <strong>Google bloqueó los datos en el HTML estático (<code>Ctrl+U</code>).</strong><br>
+        ⚠️ <strong>Google Maps bloqueó la extracción estática.</strong><br>
         <span style="color:var(--text-muted)">
-          Google Maps carga las fichas de negocio dinámicamente por JavaScript después de abrir la página, por lo que <code>Ctrl+U</code> muchas veces viene vacío. 
-          <strong>Usa el botón naranja de arriba (<em>🕵️ Extraer Ficha GBP</em>):</strong> arrástralo a tu barra de marcadores, haz clic en él mientras ves la ficha en Maps y pega aquí el resultado (<code>Ctrl+V</code>).
+          Usa el botón azul <strong>📋 Copiar Script Extractor (Consola F12)</strong> de la barra superior: ábrelo en la consola de Google Maps (<code>F12</code> → <code>Consola</code> → <code>Ctrl+V</code> → <code>Enter</code>) y pega aquí el resultado.
         </span>
       `;
     }

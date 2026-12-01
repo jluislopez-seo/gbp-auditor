@@ -227,13 +227,25 @@
     .paste-controls textarea {
       flex: 1;
       min-width: 260px;
-      height: 68px;
+      height: 82px;
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 8px 10px;
       font-size: 0.83rem;
       font-family: inherit;
       resize: vertical;
+      background: #fff;
+    }
+
+    .parse-feedback {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--primary);
+      display: none;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
     }
 
     .form-grid {
@@ -570,7 +582,7 @@
 
   <div class="instructions-banner">
     <div>
-      <strong>Flujo rápido:</strong> Abre cada ficha en Google Maps, selecciona el texto del panel lateral (<code>Ctrl+A</code> → <code>Ctrl+C</code>), pégalo en el extractor superior de cada pestaña y completa los datos finos (categorías, servicios, fotos, publicaciones).
+      <strong>Cómo usarlo:</strong> Abre una ficha en Google Maps, selecciona todo (<code>Ctrl+A</code> → <code>Ctrl+C</code>), pégalo en el cuadro de extracción de su pestaña y pulsa <strong>Extraer datos</strong> (o simplemente pégalo: se extrae al instante).
     </div>
     <div>
       <button class="btn-secondary" onclick="runComparison()">⚡ Destripar y Comparar Ahora</button>
@@ -588,11 +600,12 @@
     </div>
 
     <div class="paste-box">
-      <label for="rawPaste">📋 Pegado Inteligente desde Google Maps (Opcional — autodetecta nota, reseñas, web, teléfono y dirección)</label>
+      <label for="rawPaste">📋 Pegado Inteligente desde Google Maps o Buscador de Google (autodetecta nombre, categoría, nota, reseñas, web, dirección y descripción)</label>
       <div class="paste-controls">
-        <textarea id="rawPaste" placeholder="Pega aquí el texto copiado directamente de la ficha de Google Maps..."></textarea>
+        <textarea id="rawPaste" placeholder="Pega aquí el texto copiado de la ficha (Ctrl+A y Ctrl+C en Google Maps)..." onpaste="setTimeout(parseRawMapsText, 50)"></textarea>
         <button class="btn-primary" type="button" onclick="parseRawMapsText()">Extraer datos del texto</button>
       </div>
+      <div class="parse-feedback" id="parseFeedback"></div>
     </div>
 
     <div class="form-grid">
@@ -603,12 +616,12 @@
 
       <div class="form-group">
         <label>Categoría Principal *</label>
-        <input type="text" id="f_primaryCat" placeholder="Ej. Agencia de marketing / Consultor SEO" oninput="syncField('primaryCat', this.value)" />
+        <input type="text" id="f_primaryCat" placeholder="Ej. Servicio de marketing por Internet / Consultor SEO" oninput="syncField('primaryCat', this.value)" />
       </div>
 
       <div class="form-group">
         <label>Categorías Secundarias (separadas por coma)</label>
-        <input type="text" id="f_secondaryCats" placeholder="Ej. Diseñador de sitios web, Servicio de marketing por Internet" oninput="syncField('secondaryCats', this.value)" />
+        <input type="text" id="f_secondaryCats" placeholder="Ej. Agencia de marketing, Diseñador de sitios web" oninput="syncField('secondaryCats', this.value)" />
         <small>Google permite hasta 9 categorías secundarias.</small>
       </div>
 
@@ -696,7 +709,7 @@
 
     <div class="action-bar">
       <div style="font-size:0.82rem; color:var(--text-muted);">
-        💾 Guardado automático en navegador activo. Añade al menos tu ficha y 1 competidor.
+        💾 Guardado automático en navegador. Rellena tu ficha y al menos 1 competidor.
       </div>
       <button class="btn-cta" onclick="runComparison()">🚀 Destripar Fichas y Generar Plan de Mejora</button>
     </div>
@@ -730,7 +743,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const STORAGE_KEY = 'gbp_auditor_pro_v1';
+  const STORAGE_KEY = 'gbp_auditor_pro_v2';
 
   const createEmptyProfile = (id, label, isMine = false) => ({
     id,
@@ -772,7 +785,7 @@
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2800);
+    setTimeout(() => t.classList.remove('show'), 3000);
   }
 
   function saveState() {
@@ -827,8 +840,8 @@
     // 2. Relevancia Semántica (Max 30 pts)
     let relScore = 0;
     if (p.primaryCat.trim()) relScore += 8;
-    relScore += Math.min(secCatCount * 2, 8); // hasta 4 sec cats = 8 pts
-    relScore += Math.min(kwInTitle * 4, 8);   // keywords en título = hasta 8 pts
+    relScore += Math.min(secCatCount * 2, 8);
+    relScore += Math.min(kwInTitle * 4, 8);
     if (p.description.length >= 500) relScore += 3;
     else if (p.description.length >= 200) relScore += 1.5;
     relScore += Math.min(kwInDesc * 1.5, 3);
@@ -900,7 +913,7 @@
       ? '⭐ Tu Ficha Principal (La que quieres posicionar #1)'
       : `🎯 ${p.label} ${p.name ? '— ' + p.name : ''}`;
 
-    document.getElementById('rawPaste').value = '';
+    document.getElementById('parseFeedback').style.display = 'none';
     document.getElementById('f_name').value = p.name;
     document.getElementById('f_primaryCat').value = p.primaryCat;
     document.getElementById('f_secondaryCats').value = p.secondaryCats;
@@ -955,49 +968,180 @@
 
     const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
     const p = profiles[activeTab];
+    const detected = [];
 
-    // Nombre: suele ser la primera línea relevante que no sea "Resultados" o "Compartir"
-    const ignoreFirst = ['resultados', 'compartir', 'cómo llegar', 'guardar', 'cercano', 'enviar al teléfono'];
-    const candidateName = lines.find(l => l.length > 2 && !ignoreFirst.includes(l.toLowerCase()));
-    if (candidateName && !p.name) p.name = candidateName;
+    // Ruido habitual de Google Maps / Google Search al hacer Ctrl+A
+    const uiNoise = new Set([
+      'ir al contenido', 'buscar en google maps', 'buscar', 'menú', 'guardados', 'recientes',
+      'obtener la aplicación', 'iniciar sesión', 'filtros', 'resultados', 'compartir',
+      'cómo llegar', 'guardar', 'cercano', 'enviar al teléfono', 'vista general', 'reseñas',
+      'información', 'fotos', 'novedades', 'servicios', 'productos', 'llamar', 'sitio web',
+      'patrocinado', 'anuncio', 'cerrar', 'atrás', 'más información', 'sugerir una edición',
+      'reclamar esta empresa', 'añadir una foto', 'escribir una reseña', 'preguntas y respuestas',
+      'descripción general', 'acerca de', 'opiniones'
+    ]);
 
-    // Nota media y reseñas (ej. "4,9 (124)" o "4.9\n(124)" o "124 reseñas")
-    const ratingMatch = raw.match(/\b([1-4][.,]\d|5[.,]0)\b/);
-    if (ratingMatch) {
-      p.rating = parseFloat(ratingMatch[1].replace(',', '.'));
+    const cleanLines = lines.filter(l => {
+      const low = l.toLowerCase();
+      if (uiNoise.has(low)) return false;
+      if (/^(ver las \d+|ver más|mostrar más|ocultar|abrir|cerrar)/i.test(low)) return false;
+      return true;
+    });
+
+    // 1. Buscar línea de valoración (ej: "4,9" o "4.9" o "4,9 (120)" o "4,9 ★")
+    let ratingLineIdx = -1;
+    for (let i = 0; i < cleanLines.length; i++) {
+      const m = cleanLines[i].match(/^([1-4][.,]\d|5[.,]0)(?:\s*★|\s*\((\d[\d.,]*)\))?$/);
+      if (m) {
+        p.rating = parseFloat(m[1].replace(',', '.'));
+        ratingLineIdx = i;
+        detected.push(`Nota: ${p.rating}`);
+        if (m[2]) {
+          p.reviews = parseInt(m[2].replace(/[.,]/g, ''), 10);
+          detected.push(`Reseñas: ${p.reviews}`);
+        }
+        break;
+      }
     }
 
-    const revMatch = raw.match(/\((\d[\d.,]*)\)|\b(\d[\d.,]*)\s+reseñas\b/i);
-    if (revMatch) {
-      const numStr = (revMatch[1] || revMatch[2]).replace(/[.,]/g, '');
-      p.reviews = parseInt(numStr, 10) || p.reviews;
+    // Fallback valoración en cualquier parte del texto
+    if (!p.rating) {
+      const rAny = raw.match(/\b([1-4][.,]\d|5[.,]0)\s*(?:★|\(\d)/);
+      if (rAny) {
+        p.rating = parseFloat(rAny[1].replace(',', '.'));
+        detected.push(`Nota: ${p.rating}`);
+      }
     }
 
-    // URL web
-    const urlMatch = raw.match(/https?:\/\/[^\s]+|www\.[^\s]+/i);
-    if (urlMatch && !urlMatch[0].includes('google.com')) {
-      p.website = urlMatch[0].startsWith('http') ? urlMatch[0] : 'https://' + urlMatch[0];
+    // 2. Número de reseñas (ej. "(124)" en la línea siguiente a la nota, o "124 reseñas")
+    if (ratingLineIdx !== -1 && ratingLineIdx + 1 < cleanLines.length) {
+      const nextLine = cleanLines[ratingLineIdx + 1];
+      const parenMatch = nextLine.match(/^\(?(\d[\d.,]*)\)?(?:\s*reseñas|\s*opiniones)?$/i);
+      if (parenMatch) {
+        p.reviews = parseInt(parenMatch[1].replace(/[.,]/g, ''), 10);
+        detected.push(`Reseñas: ${p.reviews}`);
+      }
+    }
+    if (!p.reviews) {
+      const revMatch = raw.match(/\((\d[\d.,]*)\)|\b(\d[\d.,]*)\s+(?:reseñas|opiniones)\b/i);
+      if (revMatch) {
+        p.reviews = parseInt((revMatch[1] || revMatch[2]).replace(/[.,]/g, ''), 10);
+        detected.push(`Reseñas: ${p.reviews}`);
+      }
     }
 
-    // Detectar señales booleanas
-    if (/productos/i.test(raw)) p.hasProducts = true;
-    if (/reservar|pedir cita|citas/i.test(raw)) p.hasBooking = true;
-    if (/abierto|cierra a las|abre a las|24 horas/i.test(raw)) p.hasHours = true;
-    if (/preguntas y respuestas/i.test(raw)) {
-      const qaMatch = raw.match(/ver las (\d+) preguntas/i);
-      if (qaMatch) p.qaCount = parseInt(qaMatch[1], 10);
+    // 3. Nombre del negocio: suele estar justo encima de la línea de valoración, o ser la primera línea limpia válida
+    if (ratingLineIdx > 0) {
+      for (let j = ratingLineIdx - 1; j >= 0; j--) {
+        const cand = cleanLines[j];
+        if (cand.length >= 3 && cand.length <= 100 && !/^\d+$/.test(cand) && !cand.includes('http')) {
+          p.name = cand;
+          detected.push(`Nombre: ${p.name}`);
+          break;
+        }
+      }
+    }
+    if (!p.name && cleanLines.length > 0) {
+      const firstValid = cleanLines.find(l => l.length >= 3 && l.length <= 100 && !/^[1-5][.,]\d$/.test(l));
+      if (firstValid) {
+        p.name = firstValid;
+        detected.push(`Nombre: ${p.name}`);
+      }
     }
 
-    // Intentar detectar descripción ("De [Nombre]" o bloque largo > 140 chars)
-    const longParagraph = lines.find(l => l.length > 140 && !l.includes('http'));
-    if (longParagraph && !p.description) {
-      p.description = longParagraph.slice(0, 750);
+    // 4. Categoría principal: suele aparecer justo 1 o 2 líneas después de las reseñas
+    if (ratingLineIdx !== -1) {
+      for (let k = ratingLineIdx + 1; k <= Math.min(ratingLineIdx + 4, cleanLines.length - 1); k++) {
+        const candCat = cleanLines[k];
+        if (
+          candCat.length >= 4 &&
+          candCat.length <= 65 &&
+          !/^\(?\d[\d.,]*\)?$/.test(candCat) &&
+          !/reseñas|opiniones|abierto|cerrado|cierra|€|\$/i.test(candCat) &&
+          !candCat.includes('http') &&
+          !/\d{5}/.test(candCat) // evitar código postal
+        ) {
+          p.primaryCat = candCat;
+          detected.push(`Categoría: ${p.primaryCat}`);
+          break;
+        }
+      }
     }
+
+    // 5. Sitio Web (detecta URL completa o dominio limpio tipo "jluislopez.es" que muestra Maps)
+    const fullUrlMatch = raw.match(/https?:\/\/[^\s"'<>]+/i);
+    if (fullUrlMatch && !/google\.|gstatic\.|googleusercontent\./i.test(fullUrlMatch[0])) {
+      p.website = fullUrlMatch[0];
+      detected.push(`Web: ${p.website}`);
+    } else {
+      const domainLine = cleanLines.find(l =>
+        /^(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(l) &&
+        !/google\.|maps\.|goo\.gl/i.test(l)
+      );
+      if (domainLine) {
+        p.website = domainLine.startsWith('http') ? domainLine : 'https://' + domainLine;
+        detected.push(`Web: ${p.website}`);
+      }
+    }
+
+    // 6. Detectar si es Área de servicio (SAB) o Local físico
+    if (/áreas de servicio|área de servicio|presta servicio en/i.test(raw)) {
+      p.locationType = 'sab';
+    } else if (/carrer|calle|av\.|avenida|plaza|plaça|c\/|\b\d{5}\b/i.test(raw)) {
+      p.locationType = 'physical';
+    }
+
+    // 7. Señales booleanas y contadores extra
+    if (/\bproductos\b/i.test(raw)) p.hasProducts = true;
+    if (/reservar|pedir cita|citas online|concertar cita/i.test(raw)) p.hasBooking = true;
+    if (/abierto|cierra a las|abre a las|24 horas|horario/i.test(raw)) p.hasHours = true;
+    if (/accesible|identifica como|idiomas|wifi|aseos|pagos/i.test(raw)) p.hasAttributes = true;
+
+    const qaMatch = raw.match(/ver las (\d+) preguntas/i);
+    if (qaMatch) {
+      p.qaCount = parseInt(qaMatch[1], 10);
+      detected.push(`Q&A: ${p.qaCount}`);
+    }
+
+    const photoCountMatch = raw.match(/(\d[\d.,]*)\s+fotos/i);
+    if (photoCountMatch) {
+      p.photos = parseInt(photoCountMatch[1].replace(/[.,]/g, ''), 10);
+      detected.push(`Fotos: ${p.photos}`);
+    }
+
+    // 8. Descripción ("De [Nombre]" o párrafo largo descriptivo que no sea una reseña)
+    const deIdx = cleanLines.findIndex(l => /^de\s+/i.test(l) && l.length < 80);
+    if (deIdx !== -1 && cleanLines[deIdx + 1] && cleanLines[deIdx + 1].length > 60) {
+      p.description = cleanLines[deIdx + 1].slice(0, 750);
+      detected.push('Descripción extraída');
+    } else {
+      const longParagraph = cleanLines.find(l =>
+        l.length >= 130 &&
+        !l.includes('http') &&
+        !/hace \d+ (días|semanas|meses|años)/i.test(l)
+      );
+      if (longParagraph) {
+        p.description = longParagraph.slice(0, 750);
+        detected.push('Descripción extraída');
+      }
+    }
+
+    // Limpiar el textarea de pegado tras extraer para evitar confusiones
+    document.getElementById('rawPaste').value = '';
 
     saveState();
     populateForm();
     renderTabs();
-    showToast('✅ Datos extraídos. Revisa categorías, fotos y servicios.');
+
+    const fb = document.getElementById('parseFeedback');
+    fb.style.display = 'block';
+    if (detected.length > 0) {
+      fb.innerHTML = `✅ <strong>Campos autodetectados:</strong> ${detected.map(escapeHTML).join(' · ')}. <br><span style="color:var(--text-muted)">Revisa debajo y completa manualmente las categorías secundarias, servicios y frecuencia de posts si no aparecían en el texto copiado.</span>`;
+      showToast(`✅ ${detected.length} datos extraídos correctamente.`);
+    } else {
+      fb.innerHTML = `⚠️ No se reconoció el patrón automático de Google Maps en ese texto. Revisa que hayas copiado el bloque con el título, nota y categoría, o rellena los campos manualmente debajo.`;
+      showToast('⚠️ Revisa los datos pegados.');
+    }
   }
 
   function runComparison() {
@@ -1053,7 +1197,6 @@
 
   function renderComparisonTable(audited) {
     const wrapper = document.getElementById('comparisonTableWrapper');
-    const mine = audited[0];
     const comps = audited.slice(1);
 
     const maxReviews = Math.max(...comps.map(c => c.reviews), 0);
@@ -1165,7 +1308,6 @@
     const comps = audited.slice(1);
     const actions = [];
 
-    // 1. Categoría principal y secundarias
     const compPrimaryCats = [...new Set(comps.map(c => c.primaryCat.trim()).filter(Boolean))];
     const maxSecCats = Math.max(...comps.map(c => c.audit.secCatCount), 0);
     if (mine.audit.secCatCount < Math.max(3, maxSecCats)) {
@@ -1192,7 +1334,6 @@
       });
     }
 
-    // 2. Brecha de reseñas
     const topReviewer = comps.reduce((best, c) => c.reviews > best.reviews ? c : best, { reviews: 0, name: '' });
     if (topReviewer.reviews > mine.reviews) {
       const diff = topReviewer.reviews - mine.reviews;
@@ -1205,7 +1346,6 @@
       });
     }
 
-    // 3. Tasa de respuesta a reseñas
     if (mine.replyRate < 95 && mine.reviews > 0) {
       actions.push({
         prio: 'media',
@@ -1215,7 +1355,6 @@
       });
     }
 
-    // 4. Catálogo de servicios
     const maxServices = Math.max(...comps.map(c => c.servicesCount), 8);
     if (mine.servicesCount < maxServices) {
       actions.push({
@@ -1226,7 +1365,6 @@
       });
     }
 
-    // 5. Fotos
     const maxPhotos = Math.max(...comps.map(c => c.photos), 25);
     if (mine.photos < maxPhotos) {
       const gap = maxPhotos - mine.photos;
@@ -1238,7 +1376,6 @@
       });
     }
 
-    // 6. Publicaciones (Google Posts)
     if (mine.postFreq === 'none' || mine.postFreq === 'monthly') {
       actions.push({
         prio: 'media',
@@ -1248,7 +1385,6 @@
       });
     }
 
-    // 7. Descripción y Keywords
     if (mine.description.length < 600 || mine.audit.kwInDesc < 2) {
       actions.push({
         prio: 'media',
@@ -1258,7 +1394,6 @@
       });
     }
 
-    // 8. Productos y Q&A
     if (!mine.hasProducts || mine.qaCount < 3) {
       actions.push({
         prio: 'baja',
@@ -1464,7 +1599,6 @@
       .replace(/"/g, '&quot;');
   }
 
-  // Inicialización
   loadState();
   renderTabs();
   populateForm();
